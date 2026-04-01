@@ -1,0 +1,504 @@
+<html lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+<!--
+:root
+	{}
+*
+	{box-sizing:border-box;
+	margin:0;
+	padding:0}
+body
+	{font-family:'DM Sans',sans-serif;
+	min-height:100vh;
+	font-size:15px}
+.hdr
+	{padding:13px 16px;
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	position:sticky;
+	top:0;
+	z-index:100;
+	box-shadow:0 3px 14px rgba(0,0,0,.22)}
+.hdr-l
+	{display:flex;
+	align-items:center}
+.logo
+	{width:38px;
+	height:38px;
+	border-radius:9px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-family:'DM Serif Display',serif;
+	font-size:18px;
+	font-weight:700;
+	letter-spacing:-1px;
+	flex-shrink:0}
+.hdr h1
+	{font-family:'DM Serif Display',serif;
+	font-size:18px;
+	color:#fff;
+	font-weight:400;
+	line-height:1}
+.hdr h1 em
+	{font-style:italic}
+.hdr-r
+	{text-align:right;
+	font-size:11px;
+	color:rgba(255,255,255,.55);
+	line-height:1.5}
+.tabs
+	{display:flex;
+	overflow-x:auto}
+.tab
+	{flex:none;
+	padding:10px 16px;
+	font-size:11.5px;
+	font-weight:600;
+	color:rgba(255,255,255,.55);
+	border-bottom:3px solid transparent;
+	white-space:nowrap;
+	letter-spacing:.5px;
+	text-transform:uppercase}
+.sec
+	{display:none;
+	padding:14px}
+.sec.on
+	{display:block}
+.card
+	{padding:16px;
+	margin-bottom:12px}
+.ctitle
+	{font-family:'DM Serif Display',serif;
+	font-size:15px;
+	margin-bottom:13px;
+	display:flex;
+	align-items:center}
+.ico
+	{width:26px;
+	height:26px;
+	border-radius:7px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:13px;
+	flex-shrink:0}
+label
+	{display:block;
+	font-size:11px;
+	font-weight:600;
+	margin-bottom:4px;
+	text-transform:uppercase;
+	letter-spacing:.5px}
+input, select, textarea
+	{width:100%;
+	padding:10px 12px;
+	border-radius:9px;
+	font-family:'DM Sans',sans-serif;
+	font-size:14px}
+input:focus, select:focus, textarea:focus
+	{outline:none}
+select
+	{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath fill='%230B2C6B' d='M5.5 7L0 0h11z'/%3E%3C/svg%3E");
+	background-repeat:no-repeat;
+	background-position:right 13px center;
+	padding-right:34px}
+.fr
+	{margin-bottom:11px}
+.fg
+	{display:grid;
+	margin-bottom:11px}
+.btn
+	{display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	padding:12px 18px;
+	border-radius:9px;
+	font-family:'DM Sans',sans-serif;
+	font-size:13.5px;
+	font-weight:600;
+	border:none;
+	width:100%;
+	letter-spacing:.2px}
+.bs
+	{color:#fff}
+.bo
+	{background:transparent}
+.bd
+	{color:#fff}
+.bv
+	{color:#fff}
+.bsm
+	{padding:7px 13px;
+	font-size:12px;
+	width:auto;
+	border-radius:7px}
+.pitem
+	{border-radius:9px;
+	padding:11px;
+	margin-bottom:9px}
+.phd
+	{display:flex;
+	justify-content:space-between;
+	align-items:flex-start;
+	margin-bottom:5px}
+.pname
+	{font-weight:600;
+	font-size:13px;
+	padding-right:28px}
+.pprix
+	{font-weight:700;
+	font-size:16px}
+.pdet
+	{font-size:11px;
+	margin-bottom:5px}
+.pdel
+	{top:8px;
+	right:8px;
+	background:#FFE8E8;
+	border:none;
+	border-radius:6px;
+	width:26px;
+	height:26px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:13px}
+.tres
+	{border-radius:11px;
+	padding:15px;
+	color:#fff;
+	margin-top:10px}
+.tres h3
+	{font-size:12px;
+	opacity:.7;
+	margin-bottom:5px;
+	font-weight:400}
+.tres .big
+	{font-family:'DM Serif Display',serif;
+	font-size:34px;
+	line-height:1}
+.tres .sub
+	{font-size:11px;
+	opacity:.65;
+	margin-top:3px}
+.tbadge
+	{display:inline-flex;
+	align-items:center;
+	border-radius:18px;
+	padding:4px 13px;
+	font-size:13px;
+	font-weight:700;
+	margin-top:8px}
+.tbar
+	{padding:14px 16px;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	margin-bottom:12px}
+.tlab
+	{font-size:11px;
+	color:rgba(255,255,255,.65);
+	font-weight:500}
+.tamt
+	{font-family:'DM Serif Display',serif;
+	font-size:30px;
+	line-height:1}
+.bon
+	{padding:20px;
+	margin-bottom:12px;
+	font-size:13px;
+	line-height:1.9}
+.bon h2
+	{font-family:'DM Serif Display',serif;
+	font-size:21px;
+	padding-bottom:8px;
+	margin-bottom:12px}
+.bline
+	{display:flex;
+	justify-content:space-between;
+	padding:2px 0}
+.bline.tot
+	{margin-top:8px;
+	padding-top:9px;
+	font-weight:700;
+	font-size:15px}
+.bsect
+	{font-size:10px;
+	text-transform:uppercase;
+	letter-spacing:1px;
+	font-weight:600;
+	margin:10px 0 3px}
+.ccard
+	{padding:13px 15px;
+	margin-bottom:9px;
+	display:flex;
+	align-items:center;
+	box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.cavatar
+	{width:40px;
+	height:40px;
+	border-radius:50%;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-family:'DM Serif Display',serif;
+	font-size:16px;
+	flex-shrink:0}
+.cinfo
+	{flex:1;
+	min-width:0}
+.cname
+	{font-weight:600;
+	font-size:13.5px}
+.cdet
+	{font-size:11px;
+	white-space:nowrap;
+	overflow:hidden;
+	text-overflow:ellipsis}
+.cacts
+	{display:flex;
+	flex-shrink:0}
+.mover
+	{background:rgba(11,44,107,.55);
+	z-index:200;
+	display:none;
+	align-items:flex-end;
+	justify-content:center}
+.mover.on
+	{display:flex}
+.modal
+	{border-radius:18px 18px 0 0;
+	padding:18px;
+	width:100%;
+	max-height:88vh;
+	overflow-y:auto}
+.mhandle
+	{width:38px;
+	height:4px;
+	border-radius:2px;
+	margin:0 auto 15px}
+.mtitle
+	{font-family:'DM Serif Display',serif;
+	font-size:19px;
+	margin-bottom:14px}
+.toast
+	{bottom:80px;
+	left:50%;
+	color:#fff;
+	padding:9px 18px;
+	border-radius:18px;
+	font-size:13px;
+	font-weight:500;
+	z-index:999;
+	opacity:0;
+	white-space:nowrap;
+	box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.toast.on
+	{opacity:1}
+.badge
+	{display:inline-block;
+	padding:2px 8px;
+	border-radius:11px;
+	font-size:10px;
+	font-weight:700;
+	text-transform:uppercase;
+	letter-spacing:.4px}
+.bj
+	{background:#FFF0B3;
+	color:#7A5500}
+.bb
+	{background:#E6EDF8}
+.bv2
+	{background:#D2F0E0}
+table
+	{width:100%;
+	border-collapse:collapse;
+	font-size:12px}
+th
+	{padding:7px 6px;
+	text-align:left;
+	font-size:10px;
+	text-transform:uppercase;
+	letter-spacing:.4px;
+	font-weight:600}
+td
+	{padding:7px 6px}
+tr:last-child td
+	{border-bottom:none}
+tr:hover td
+	{background:#FAFAF6}
+.empty
+	{text-align:center;
+	padding:38px 20px;
+	font-size:14px}
+.empty .em
+	{font-size:38px;
+	margin-bottom:11px}
+.qtectl
+	{display:flex;
+	align-items:center;
+	margin-top:6px}
+.qtebtn
+	{border:none;
+	border-radius:6px;
+	width:28px;
+	height:28px;
+	font-size:17px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-weight:600}
+.qtenum
+	{font-weight:700;
+	font-size:15px;
+	min-width:22px;
+	text-align:center}
+.qteunit
+	{font-size:11px}
+-->
+</style>
+</head>
+<body>
+<div class="hdr">
+<div class="hdr-l">
+<div class="logo">LP</div>
+<div>
+<h1>La <em>Poste</em></h1>
+<div style="font-size:10px; color:rgba(255,255,255,.45); margin-top:1px">Simulateur Agents 2026</div>
+</div>
+</div>
+<div class="hdr-r" id="hdrDate"></div>
+</div>
+<div class="tabs">
+<div class="tab on">📦 Commande</div>
+<div class="tab">✉️ Timbres</div>
+<div class="tab">👥 Clients</div>
+<div class="tab">📋 Historique</div>
+</div>
+<div class="sec on" id="sec-commande">
+<div class="card">
+<div class="ctitle">
+<div class="ico">👤</div>
+Client</div>
+<div id="clientBox" style="font-size:13px">Aucun client sélectionné</div>
+<div style="display:flex; margin-top:11px"><button class="btn bo bsm">Choisir</button>
+<button class="btn bp bsm">+ Nouveau</button><button class="btn bsm" id="btnDeselClient" style="background:#FFE8E8; display:none">
+✕</button> </div>
+</div>
+<div class="card">
+<div class="ctitle">
+<div class="ico">➕</div>
+Ajouter un service</div>
+<div class="fr"><label>Catégorie</label> <select id="selCat"> <option value="">— Choisir une catégorie —
+</option> <option value="lettre">✉️ Courrier (Lettre / Carte)</option> <option value="carnet">
+📚 Carnets de timbres</option> <option value="colissimo">📦 Colissimo France</option>
+<option value="emballage">🗃️ Emballages à affranchir</option> <option value="preaffranchi">
+📫 Emballages pré-affranchis</option> <option value="option">🔒 Options (Signature / Assurance)
+</option> </select> </div>
+<div class="fr" id="rowProd" style="display:none"><label>Produit</label> <select id="selProd">
+<option value="">— Choisir —</option> </select> </div>
+<div class="fr" id="rowPoids" style="display:none"><label id="lblPoids">Tranche de poids</label>
+<select id="selPoids"> <option value="">— Choisir —</option> </select> </div>
+<div class="fr" id="rowQte" style="display:none"><label>Quantité</label> <input type="number" id="inputQte" value="1">
+</div>
+<div id="infoBox" style="display:none; margin-bottom:10px"></div>
+<button class="btn bp" id="btnAdd" style="display:none">➕ Ajouter au bon</button>
+</div>
+<div id="panierSec" style="display:none">
+<div class="tbar">
+<div>
+<div class="tlab">Total commande</div>
+<div class="tamt" id="tAmt">0,00 €</div>
+</div>
+<div style="text-align:right">
+<div class="tlab">Articles</div>
+<div id="tItems" style="color:#fff; font-weight:700; font-size:19px">0</div>
+</div>
+</div>
+<div id="panierList"></div>
+<div style="display:grid; margin-bottom:11px"><button class="btn bo">🗑️ Vider</button>
+<button class="btn bv">✅ Valider &amp; sauv.</button> </div>
+<button class="btn bs">👁️ Aperçu du bon</button> </div>
+</div>
+<div class="sec" id="sec-timbres">
+<div class="card">
+<div class="ctitle">
+<div class="ico">✉️</div>
+Calculateur de timbres</div>
+<div class="fr"><label>Type de courrier</label> <select id="tType"> <option value="VERTE">
+Lettre Verte (J+3)</option> <option value="SERVICES+">Lettre Services+ (J+2)</option>
+<option value="SUIVIE">Lettre Suivie (J+3)</option> <option value="R1">Lettre Recommandée R1
+</option> <option value="R2">Lettre Recommandée R2</option> <option value="Europe+monde">
+Lettre International</option> </select> </div>
+<div class="fr"><label>Poids estimé (grammes)</label> <input type="number" id="tPoids" value="20">
+</div>
+<div id="tRes"></div>
+</div>
+<div class="card">
+<div class="ctitle">
+<div class="ico">📊</div>
+Tarifs courrier complets 2026</div>
+<div style="overflow-x:auto">
+<table id="tarTable">
+</table>
+</div>
+</div>
+</div>
+<div class="sec" id="sec-clients">
+<div style="display:flex; margin-bottom:13px"><input type="text" id="srchCli" style="flex:1">
+<button class="btn bp bsm" style="flex-shrink:0; width:auto; padding:0 15px">+ Nouveau
+</button> </div>
+<div id="cliList"></div>
+</div>
+<div class="sec" id="sec-histo">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+<span id="histoCount" style="font-weight:600; font-size:14px"></span><button class="btn bd bsm">
+🗑️ Tout effacer</button> </div>
+<div id="histoList"></div>
+</div>
+<div class="sec" id="sec-apercu">
+<div id="apercuContent"></div>
+<div class="noprint" style="display:grid; margin-bottom:11px"><button class="btn bo">
+← Retour</button><button class="btn bp">🖨️ Imprimer</button> </div>
+<button class="btn bv noprint">✅ Valider &amp; enregistrer</button> </div>
+<div class="mover" id="mCli">
+<div class="modal">
+<div class="mhandle"></div>
+<div class="mtitle" id="mCliTitle">Nouveau client</div>
+<input type="hidden" id="cId">
+<div class="fr"><label>Nom *</label><input type="text" id="cNom"></div>
+<div class="fg">
+<div><label>Prénom</label><input type="text" id="cPre"></div>
+<div><label>Téléphone</label><input type="tel" id="cTel"></div>
+</div>
+<div class="fr"><label>Email</label><input type="email" id="cMail"></div>
+<div class="fr"><label>Adresse</label><textarea id="cAdr" rows="2"></textarea></div>
+<div class="fr"><label>Notes</label><input type="text" id="cNote"></div>
+<div style="display:grid; margin-top:6px"><button class="btn bo">Annuler</button>
+<button class="btn bp">Enregistrer</button> </div>
+</div>
+</div>
+<div class="mover" id="mPick">
+<div class="modal">
+<div class="mhandle"></div>
+<div class="mtitle">Choisir un client</div>
+<input type="text" id="srchPick" style="margin-bottom:11px">
+<div id="pickList"></div>
+<button class="btn bo" style="margin-top:11px">Fermer</button> </div>
+</div>
+<div class="mover" id="mBon">
+<div class="modal">
+<div class="mhandle"></div>
+<div id="mBonContent"></div>
+<div style="display:grid; margin-top:12px"><button class="btn bo">Fermer</button>
+<button class="btn bp">🖨️ Imprimer</button> </div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+</body>
+</html>
